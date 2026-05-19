@@ -1,0 +1,20 @@
+{
+  "organization": {
+    "title": "组织",
+    "people": "成员",
+    "invite_people": "邀请成员",
+    "add_people": "添加成员",
+    "reset_link": "重置链接",
+    "copy_link": "复制链接",
+    "copied": "已复制！",
+    "invite_description": "邀请成员加入你的 Label Studio 实例。被邀请的成员将拥有所有项目的完全访问权限。",
+    "learn_more": "了解更多",
+    "email": "邮箱",
+    "name": "姓名",
+    "last_activity": "最近活动",
+    "user_id": "用户 ID",
+    "created_projects": "创建的项目",
+    "contributed_to": "参与的项目",
+    "last_activity_on": "最近活动时间："
+  }
+}

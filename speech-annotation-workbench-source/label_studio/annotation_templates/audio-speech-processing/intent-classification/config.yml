@@ -1,0 +1,21 @@
+title: Intent Classification
+type: community
+group: Audio/Speech Processing
+image: /static/templates/intent-classification.png
+details: <h1>进行语音活动分割并选择语音意图</h1>
+config: |
+  <View>
+    <Labels name="labels" toName="audio">
+      <Label value="片段" />
+    </Labels>
+
+    <Audio name="audio" value="$audio"/>
+
+    <Choices name="intent" toName="audio" perRegion="true" required="true">
+      <Choice value="提问" />
+      <Choice value="请求" />
+      <Choice value="满意" />
+      <Choice value="感兴趣" />
+      <Choice value="不满意" />
+    </Choices>
+  </View>

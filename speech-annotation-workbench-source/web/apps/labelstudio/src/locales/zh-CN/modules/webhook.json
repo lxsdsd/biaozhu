@@ -1,0 +1,26 @@
+{
+  "webhook": {
+    "webhooks": "Webhooks",
+    "add_webhook": "添加 Webhook",
+    "new_webhook": "新建 Webhook",
+    "edit_webhook": "编辑 Webhook",
+    "delete_webhook": "删除 Webhook",
+    "created": "创建于",
+    "payload_url": "回调地址",
+    "url": "https://example.com/webhook",
+    "is_active": "启用",
+    "headers": "请求头",
+    "header": "Header",
+    "value": "Value",
+    "payload": "载荷",
+    "send_payload": "发送载荷",
+    "send_for_all_actions": "为所有操作发送",
+    "send_payload_for": "为以下操作发送载荷：",
+    "delete_modal_title": "删除",
+    "delete_modal_confirm": "确定要删除此 Webhook 吗？此操作无法撤销。",
+    "webhooks_title": "Webhooks",
+    "webhooks_footer_description": "Webhook 可以在标注完成、任务创建等事件发生时自动通知外部服务。",
+    "webhooks_docs_link": "查看 Webhook 文档",
+    "add": "添加"
+  }
+}

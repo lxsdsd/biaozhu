@@ -1,0 +1,157 @@
+import React, { useContext, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { IconMenu } from "../../assets/icons";
+import { Button } from "../../components/Common/Button/Button";
+import { Dropdown } from "../../components/Common/Dropdown/Dropdown";
+import { Menu } from "../../components/Common/Menu/Menu";
+import { Space } from "../../components/Common/Space/Space";
+import { useAPI } from "../../providers/ApiProvider";
+import { ProjectContext } from "../../providers/ProjectProvider";
+
+// 语言切换组件
+const LanguageSwitcher = () => {
+  const { i18n } = useTranslation();
+  const [currentLang, setCurrentLang] = useState(i18n.language || 'en');
+
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+    setCurrentLang(lng);
+    localStorage.setItem('i18nextLng', lng);
+  };
+
+  return (
+    <Space size="small" style={{ marginLeft: 16 }}>
+      <Button
+        size="small"
+        look={currentLang === 'en' ? 'primary' : 'default'}
+        onClick={() => changeLanguage('en')}
+      >
+        EN
+      </Button>
+      <Button
+        size="small"
+        look={currentLang === 'zh-CN' ? 'primary' : 'default'}
+        onClick={() => changeLanguage('zh-CN')}
+      >
+        中文
+      </Button>
+    </Space>
+  );
+};
+
+export const Menubar = () => {
+  const { t } = useTranslation();
+  const api = useAPI();
+  const { project } = useContext(ProjectContext);
+  const [menuVisible, setMenuVisible] = useState(false);
+
+  const menuItems = [
+    {
+      key: "projects",
+      label: t("menu.projects"),
+      path: "/projects",
+    },
+    {
+      key: "organization",
+      label: t("menu.organization"),
+      path: "/organization",
+      visible: api.user?.is_superuser,
+    },
+    {
+      key: "divider1",
+      type: "divider",
+    },
+    {
+      key: "api",
+      label: t("menu.api"),
+      path: "/api",
+    },
+    {
+      key: "docs",
+      label: t("menu.docs"),
+      href: "https://labelstud.io/guide",
+      target: "_blank",
+    },
+    {
+      key: "github",
+      label: t("menu.github"),
+      href: "https://github.com/heartexlabs/label-studio",
+      target: "_blank",
+    },
+    {
+      key: "slack",
+      label: t("menu.slack_community"),
+      href: "https://slack.labelstudio.heartex.com/",
+      target: "_blank",
+    },
+  ].filter(item => item.visible !== false);
+
+  const menu = (
+    <Menu style={{ minWidth: 200 }}>
+      {menuItems.map(item => {
+        if (item.type === "divider") {
+          return <Menu.Divider key={item.key} />;
+        }
+
+        if (item.href) {
+          return (
+            <Menu.Item key={item.key}>
+              <a href={item.href} target={item.target} rel="noopener noreferrer">
+                {item.label}
+              </a>
+            </Menu.Item>
+          );
+        }
+
+        return (
+          <Menu.Item key={item.key}>
+            <Link to={item.path}>{item.label}</Link>
+          </Menu.Item>
+        );
+      })}
+    </Menu>
+  );
+
+  return (
+    <div className="menubar" style={{ 
+      display: 'flex', 
+      alignItems: 'center', 
+      padding: '0 16px',
+      height: 56,
+      borderBottom: '1px solid #e8e8e8',
+      backgroundColor: '#fff'
+    }}>
+      {/* 左侧汉堡菜单 */}
+      <Dropdown
+        .overlay={menu}
+        trigger={["click"]}
+        visible={menuVisible}
+        onVisibleChange={setMenuVisible}
+      >
+        <Button
+          type="text"
+          icon={<IconMenu />}
+          style={{ marginRight: 16 }}
+          title={t("menu.open_menu")}
+        />
+      </Dropdown>
+
+      {/* Logo 和项目名称 */}
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+        <Link to="/projects" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <span style={{ fontSize: 18, fontWeight: 600 }}>Label Studio</span>
+        </Link>
+        {project && (
+          <>
+            <span style={{ margin: '0 8px', color: '#ccc' }}>/</span>
+            <span style={{ fontSize: 16 }}>{project.title}</span>
+          </>
+        )}
+      </div>
+
+      {/* 右侧语言切换 */}
+      <LanguageSwitcher />
+    </div>
+  );
+};

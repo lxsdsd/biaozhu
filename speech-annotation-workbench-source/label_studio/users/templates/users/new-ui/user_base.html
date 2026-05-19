@@ -1,0 +1,175 @@
+{% extends 'simple.html' %}
+{% load i18n %}
+{% load static %}
+{% load filters %}
+
+
+{% block head %}
+<link rel="stylesheet" href="{{ settings.HOSTNAME }}{% static 'css/fonts.hellix.css' %}"/>
+<link rel="stylesheet" href="{{ settings.HOSTNAME }}{% static 'css/login.css' %}"/>
+<style>
+  .login_page_new_ui {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 48px 20px;
+    box-sizing: border-box;
+    background:
+      radial-gradient(circle at top center, rgba(239, 140, 55, 0.16), transparent 24%),
+      linear-gradient(180deg, #fffaf5 0%, #f7f9fc 52%, #ffffff 100%);
+  }
+
+  .login_page_new_ui .left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .login_page_new_ui .left img {
+    display: block;
+    width: auto;
+    height: 64px;
+  }
+
+  .login_page_new_ui .left h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #4b5563;
+  }
+
+  .login_page_new_ui .left p {
+    margin: 0;
+    display: none;
+  }
+
+  .login_page_new_ui .right {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px 32px 32px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(232, 232, 232, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.10);
+    backdrop-filter: blur(10px);
+  }
+
+  .login_page_new_ui .form-wrapper h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1f1f1f;
+  }
+
+  .login_page_new_ui .input-wrapper {
+    margin-bottom: 18px;
+  }
+
+  .login_page_new_ui .input-wrapper label,
+  .login_page_new_ui .form-group label,
+  .login_page_new_ui .text-wrapper p,
+  .login_page_new_ui .text-wrapper a {
+    font-size: 14px;
+  }
+
+  .login_page_new_ui .input-wrapper label {
+    display: block;
+    margin-bottom: 8px;
+    color: #262626;
+    font-weight: 500;
+  }
+
+  .login_page_new_ui .ls-input {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+  }
+
+  .login_page_new_ui .form-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 18px;
+  }
+
+  .login_page_new_ui .form-group label {
+    color: #595959;
+  }
+
+  .login_page_new_ui .ls-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .login_page_new_ui .text-wrapper {
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  .login_page_new_ui .text-wrapper p {
+    margin: 0 0 8px;
+    color: #595959;
+  }
+
+  .login_page_new_ui .error {
+    margin: 0 0 16px;
+    color: #cf1322;
+  }
+
+  @media (max-width: 900px) {
+    .login_page_new_ui {
+      padding: 32px 16px;
+    }
+
+    .login_page_new_ui .right {
+      max-width: none;
+    }
+
+    .login_page_new_ui .left {
+      padding: 0;
+    }
+
+    .login_page_new_ui .right {
+      padding: 28px 20px 24px;
+    }
+  }
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-129877673-1" nonce="{{request.csp_nonce}}"></script>
+<script nonce="{{request.csp_nonce}}">
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'UA-129877673-1');
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="login_page_new_ui">
+  <div class="left">
+    <img src="{{ settings.HOSTNAME }}{% static 'icons/logo-black.svg' %}?v=20260302" height="64"  alt="语音标注工具 Logo"/>
+    <h3>功能完备的开源数据标注解决方案</h3>
+    <p>面向语音转写、片段切分与标签校验的交付版工作台，支持本地一键启动与项目化标注管理。</p>
+  </div>
+  <div class="right">
+    {% block user_content %}
+  </div>
+</div>
+
+  {% endblock %}
+{% endblock %}

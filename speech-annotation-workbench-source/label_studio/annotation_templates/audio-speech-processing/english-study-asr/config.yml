@@ -1,0 +1,53 @@
+title: 英语学习语音标注（兼容模板）
+type: community
+group: 英语学习模型专用
+image: /static/templates/automatic-speech-recognition.png
+details: <h1>兼容旧项目的混合模板，推荐新项目改用“英语转写与说话人分段”或“声音事件与情绪标注”</h1>
+config: |
+  <View>
+    <AudioPlus name="audio" value="$audio" zoom="true" hotkey="ctrl+enter" />
+
+    <Labels name="speaker" toName="audio">
+      <Label value="Speaker 1" alias="说话人1" background="#4A90D9" />
+      <Label value="Speaker 2" alias="说话人2" background="#F5A623" />
+      <Label value="Speaker 3" alias="说话人3" background="#7ED321" />
+      <Label value="Non-Speech" alias="非语音" background="#9B9B9B" />
+    </Labels>
+
+    <TextArea
+      name="transcription"
+      toName="audio"
+      rows="4"
+      editable="true"
+      maxSubmissions="1"
+      placeholder="音频转写内容（支持自动识别，可手动修正）"
+    />
+
+    <Header value="整体情绪" />
+    <Choices name="emotion" toName="audio" choice="single" showInLine="true">
+      <Choice value="Positive" alias="正面" />
+      <Choice value="Neutral" alias="中性" />
+      <Choice value="Negative" alias="负面" />
+    </Choices>
+
+    <Header value="音频事件（可多选）" />
+    <Choices name="audio_events" toName="audio" choice="multiple" showInLine="true">
+      <Choice value="Speech" alias="语音" />
+      <Choice value="Music" alias="背景音乐" />
+      <Choice value="Applause" alias="掌声" />
+      <Choice value="Laughter" alias="笑声" />
+      <Choice value="Cough" alias="咳嗽" />
+      <Choice value="Noise" alias="噪音" />
+      <Choice value="Silence" alias="静音" />
+    </Choices>
+
+    <Header value="模型建议摘要（只读参考）" />
+    <TextArea
+      name="model_summary"
+      toName="audio"
+      rows="3"
+      editable="false"
+      maxSubmissions="1"
+      placeholder="打开任务后自动回填模型建议的情绪与事件"
+    />
+  </View>

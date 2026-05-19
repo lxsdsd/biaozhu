@@ -1,0 +1,53 @@
+title: 英语转写与说话人分段
+type: community
+group: 英语学习模型专用
+image: /static/templates/automatic-speech-recognition-using-segments.png
+details: <h1>按时间片段完成英语转写与说话人标注，模型草稿仅作参考</h1>
+config: |
+  <View>
+    <Header value="英语转写与说话人分段" />
+    <AudioPlus name="audio" value="$audio" zoom="true" hotkey="ctrl+enter" />
+
+    <Header value="片段说话人" />
+    <Labels name="speaker" toName="audio">
+      <Label value="Speaker 1" alias="说话人1" background="#4A90D9" />
+      <Label value="Speaker 2" alias="说话人2" background="#F5A623" />
+      <Label value="Speaker 3" alias="说话人3" background="#7ED321" />
+      <Label value="Non-Speech" alias="非语音" background="#9B9B9B" />
+    </Labels>
+
+    <View visibleWhen="region-selected">
+      <Header value="当前片段英文转写" />
+      <TextArea
+        name="transcription"
+        toName="audio"
+        rows="3"
+        editable="true"
+        perRegion="true"
+        required="true"
+        displayMode="region-list"
+        maxSubmissions="1"
+        placeholder="请输入当前片段的英文转写"
+      />
+    </View>
+
+    <Header value="模型整段草稿（仅供参考，不作为最终标注）" />
+    <TextArea
+      name="suggested_transcript"
+      toName="audio"
+      rows="4"
+      editable="false"
+      maxSubmissions="1"
+      placeholder="打开任务后自动回填整段识别草稿"
+    />
+
+    <Header value="模型建议摘要（只读参考）" />
+    <TextArea
+      name="model_summary"
+      toName="audio"
+      rows="3"
+      editable="false"
+      maxSubmissions="1"
+      placeholder="打开任务后自动回填模型建议的情绪与事件"
+    />
+  </View>

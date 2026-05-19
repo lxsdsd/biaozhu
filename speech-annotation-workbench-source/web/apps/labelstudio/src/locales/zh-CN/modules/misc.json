@@ -1,0 +1,24 @@
+{
+  "data_manager": {
+    "project_deleted": "项目已删除",
+    "back_to_projects": "返回项目列表",
+    "instructions": "说明",
+    "labeling": "标注",
+    "labeling_instructions": "标注说明"
+  },
+  "tasks": {
+    "title": "任务",
+    "no_tasks": "暂无任务",
+    "no_tasks_description": "导入数据以创建任务。"
+  },
+  "templates": {
+    "asr": "自动语音识别",
+    "asr_segments": "基于片段的自动语音识别",
+    "conversational_analysis": "对话分析",
+    "intent_classification": "意图分类",
+    "signal_quality_detection": "信号质量检测",
+    "sound_event_detection": "声音事件检测",
+    "speaker_segmentation": "说话人分割",
+    "speech_transcription": "语音转写"
+  }
+}

@@ -1,0 +1,10 @@
+Computer Vision
+Natural Language Processing
+英语学习模型专用
+Audio/Speech Processing
+Conversational AI
+Ranking & Scoring
+Structured Data Parsing
+Time Series Analysis
+Videos
+Generative AI

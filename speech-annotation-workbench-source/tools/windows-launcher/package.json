@@ -1,0 +1,16 @@
+{
+  "name": "speech-annotation-workbench-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "bin": "index.js",
+  "scripts": {
+    "build:win": "pkg . --targets node18-win-x64 --output ../../build/SpeechAnnotationWorkbenchLauncher.exe",
+    "build:linux": "pkg . --targets node18-linux-x64 --output ../../build/SpeechAnnotationWorkbenchLauncher"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "outputPath": "../../build"
+  }
+}

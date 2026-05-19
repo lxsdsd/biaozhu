@@ -1,0 +1,285 @@
+import React, { useMemo } from "react";
+import { Checkbox, Modal, Table, Tabs } from "antd";
+import { observer } from "mobx-react";
+
+import { Hotkey } from "../../core/Hotkey";
+
+import "./Settings.styl";
+import { Block, Elem } from "../../utils/bem";
+import { triggerResizeEvent } from "../../utils/utilities";
+
+import EditorSettings from "../../core/settings/editorsettings";
+import * as TagSettings from "./TagSettings";
+import { LsClose } from "../../assets/icons";
+import Toggle from "../../common/Toggle/Toggle";
+import { FF_DEV_3873, isFF } from "../../utils/feature-flags";
+
+const HotkeysDescription = () => {
+  const textMap = {
+    Shortcut: "快捷键",
+    Description: "说明",
+    "Global Hotkeys": "全局快捷键",
+    "Submit annotation": "提交标注",
+    "Skip task": "跳过任务",
+    Undo: "撤销",
+    Redo: "重做",
+    "Delete all regions": "删除所有区域",
+    "Focus first focusable region": "聚焦第一个可聚焦区域",
+    "Create relation between regions": "创建区域之间的关系",
+    "Toggle selected region visibility": "切换所选区域可见性",
+    "Lock selected region": "锁定所选区域",
+    "Edit selected region meta": "编辑所选区域元数据",
+    "Unselect region": "取消选择区域",
+    "Exit relation mode, unselect region": "退出关系模式并取消选择区域",
+    "Delete selected region": "删除所选区域",
+    "Cycle through regions": "在区域间循环选择",
+    "Duplicate selected region": "复制所选区域",
+    "Play/pause": "播放/暂停",
+    "Go one step back": "后退一步",
+    "Go one step forward": "前进一步",
+    "Go to previous keyframe": "跳转到上一关键帧",
+    "Go to next keyframe": "跳转到下一关键帧",
+    "Go back": "后退",
+    "Go forward": "前进",
+    "Go to first frame": "跳转到第一帧",
+    "Go to last frame": "跳转到最后一帧",
+    "Hop Backward": "快速后退",
+    "Hop Forward": "快速前进",
+    "Next Page": "下一页",
+    "Previous Page": "上一页",
+    "Previous Image": "上一张图片",
+    "Next Image": "下一张图片",
+  };
+  const translate = (text) => textMap[text] ?? text;
+
+  const columns = [
+    { title: translate("Shortcut"), dataIndex: "combo", key: "combo" },
+    { title: translate("Description"), dataIndex: "descr", key: "descr" },
+  ];
+
+  const keyNamespaces = Hotkey.namespaces();
+
+  const getData = (descr) =>
+    Object.keys(descr)
+      .filter((k) => descr[k])
+      .map((k) => ({
+        key: k,
+        combo: k.split(",").map((keyGroup) => {
+          return (
+            <Elem name="key-group" key={keyGroup}>
+              {keyGroup
+                .trim()
+                .split("+")
+                .map((k) => (
+                  <Elem tag="kbd" name="key" key={k}>
+                    {k}
+                  </Elem>
+                ))}
+            </Elem>
+          );
+        }),
+        descr: descr[k],
+      }));
+
+  return (
+    <Block name="keys">
+      <Tabs size="small">
+        {Object.entries(keyNamespaces).map(([ns, data]) => {
+          if (Object.keys(data.descriptions).length === 0) {
+            return null;
+          }
+          return (
+            <Tabs.TabPane key={ns} tab={translate(data.description ?? ns)}>
+              <Table columns={columns} dataSource={getData(data.descriptions)} size="small" />
+            </Tabs.TabPane>
+          );
+        })}
+      </Tabs>
+    </Block>
+  );
+};
+
+const newUI = isFF(FF_DEV_3873) ? { newUI: true } : {};
+
+const editorSettingsKeys = Object.keys(EditorSettings);
+
+if (isFF(FF_DEV_3873)) {
+  const enableTooltipsIndex = editorSettingsKeys.findIndex((key) => key === "enableTooltips");
+  const enableLabelTooltipsIndex = editorSettingsKeys.findIndex((key) => key === "enableLabelTooltips");
+
+  // swap these in the array
+  const tmp = editorSettingsKeys[enableTooltipsIndex];
+
+  editorSettingsKeys[enableTooltipsIndex] = editorSettingsKeys[enableLabelTooltipsIndex];
+  editorSettingsKeys[enableLabelTooltipsIndex] = tmp;
+}
+
+const SettingsTag = ({ children }) => {
+  return <Block name="settings-tag">{children}</Block>;
+};
+
+const GeneralSettings = observer(({ store }) => {
+  return (
+    <Block name="settings" mod={newUI}>
+      {editorSettingsKeys.map((obj, index) => {
+        return (
+          <Elem name="field" tag="label" key={index}>
+            {isFF(FF_DEV_3873) ? (
+              <>
+                <Block name="settings__label">
+                  <Elem name="title">
+                    {EditorSettings[obj].newUI.title}
+                    {EditorSettings[obj].newUI.tags?.split(",").map((tag) => (
+                      <SettingsTag key={tag}>{tag}</SettingsTag>
+                    ))}
+                  </Elem>
+                  <Block name="description">{EditorSettings[obj].newUI.description}</Block>
+                </Block>
+                <Toggle
+                  key={index}
+                  checked={store.settings[obj]}
+                  onChange={store.settings[EditorSettings[obj].onChangeEvent]}
+                  description={EditorSettings[obj].description}
+                />
+              </>
+            ) : (
+              <>
+                <Checkbox
+                  key={index}
+                  checked={store.settings[obj]}
+                  onChange={store.settings[EditorSettings[obj].onChangeEvent]}
+                >
+                  {EditorSettings[obj].description}
+                </Checkbox>
+                <br />
+              </>
+            )}
+          </Elem>
+        );
+      })}
+    </Block>
+  );
+});
+
+const LayoutSettings = observer(({ store }) => {
+  return (
+    <Block name="settings" mod={newUI}>
+      <Elem name="field">
+        <Checkbox
+          checked={store.settings.bottomSidePanel}
+          onChange={() => {
+            store.settings.toggleBottomSP();
+            setTimeout(triggerResizeEvent);
+          }}
+        >
+          将侧边栏移动到底部
+        </Checkbox>
+      </Elem>
+
+      <Elem name="field">
+        <Checkbox checked={store.settings.displayLabelsByDefault} onChange={store.settings.toggleSidepanelModel}>
+          在结果面板中默认显示标签
+        </Checkbox>
+      </Elem>
+
+      <Elem name="field">
+        <Checkbox
+          value="Show Annotations panel"
+          defaultChecked={store.settings.showAnnotationsPanel}
+          onChange={() => {
+            store.settings.toggleAnnotationsPanel();
+          }}
+        >
+          显示标注面板
+        </Checkbox>
+      </Elem>
+
+      <Elem name="field">
+        <Checkbox
+          value="Show Predictions panel"
+          defaultChecked={store.settings.showPredictionsPanel}
+          onChange={() => {
+            store.settings.togglePredictionsPanel();
+          }}
+        >
+          显示预测面板
+        </Checkbox>
+      </Elem>
+
+      {/* Saved for future use */}
+      {/* <Elem name="field">
+        <Checkbox
+          value="Show image in fullsize"
+          defaultChecked={store.settings.imageFullSize}
+          onChange={() => {
+            store.settings.toggleImageFS();
+          }}
+        >
+          Show image in fullsize
+        </Checkbox>
+      </Elem> */}
+    </Block>
+  );
+});
+
+const Settings = {
+  General: { name: "常规", component: GeneralSettings },
+  Hotkeys: { name: "快捷键", component: HotkeysDescription },
+};
+
+if (!isFF(FF_DEV_3873)) {
+  Settings.Layout = { name: "布局", component: LayoutSettings };
+}
+
+const DEFAULT_ACTIVE = Object.keys(Settings)[0];
+
+const DEFAULT_MODAL_SETTINGS = isFF(FF_DEV_3873)
+  ? {
+      name: "settings-modal",
+      title: "标注界面设置",
+      closeIcon: <LsClose />,
+    }
+  : {
+      name: "settings-modal-old",
+      title: "设置",
+      bodyStyle: { paddingTop: "0" },
+    };
+
+export default observer(({ store }) => {
+  const availableSettings = useMemo(() => {
+    const availableTags = Object.values(store.annotationStore.names.toJSON());
+    const settingsScreens = Object.values(TagSettings);
+
+    return availableTags.reduce((res, tagName) => {
+      const tagType = store.annotationStore.names.get(tagName).type;
+      const settings = settingsScreens.find(({ tagName }) => tagName.toLowerCase() === tagType.toLowerCase());
+
+      if (settings) res.push(settings);
+
+      return res;
+    }, []);
+  }, []);
+
+  return (
+    <Block
+      tag={Modal}
+      visible={store.showingSettings}
+      onCancel={store.toggleSettings}
+      footer=""
+      {...DEFAULT_MODAL_SETTINGS}
+    >
+      <Tabs defaultActiveKey={DEFAULT_ACTIVE}>
+        {Object.entries(Settings).map(([key, { name, component }]) => (
+          <Tabs.TabPane tab={name} key={key}>
+            {React.createElement(component, { store })}
+          </Tabs.TabPane>
+        ))}
+        {availableSettings.map((Page) => (
+          <Tabs.TabPane tab={Page.title} key={Page.tagName}>
+            <Page store={store} />
+          </Tabs.TabPane>
+        ))}
+      </Tabs>
+    </Block>
+  );
+});

@@ -1,0 +1,32 @@
+<View>
+  <Header value="声音事件与情绪标注" />
+  <AudioPlus name="audio" value="$audio" zoom="true" hotkey="ctrl+enter" />
+
+  <Header value="按片段标注声音事件" />
+  <Labels name="event_region" toName="audio">
+    <Label value="Speech" alias="语音" background="#4A90D9" />
+    <Label value="Music" alias="背景音乐" background="#7ED321" />
+    <Label value="Applause" alias="掌声" background="#F5A623" />
+    <Label value="Cough" alias="咳嗽" background="#D0021B" />
+    <Label value="Noise" alias="噪音" background="#9B9B9B" />
+    <Label value="Silence" alias="静音" background="#B8E986" />
+  </Labels>
+
+  <Header value="整体情绪" />
+  <Choices name="emotion" toName="audio" choice="single" showInLine="true">
+    <Choice value="Positive" alias="积极" />
+    <Choice value="Neutral" alias="中性" />
+    <Choice value="Negative" alias="消极" />
+  </Choices>
+
+  <Header value="模型建议的整体事件（仅供参考）" />
+  <Choices name="suggested_audio_events" toName="audio" choice="multiple" showInLine="true">
+    <Choice value="Speech" alias="语音" />
+    <Choice value="Music" alias="背景音乐" />
+    <Choice value="Applause" alias="掌声" />
+    <Choice value="Laughter" alias="笑声" />
+    <Choice value="Cough" alias="咳嗽" />
+    <Choice value="Noise" alias="噪音" />
+    <Choice value="Silence" alias="静音" />
+  </Choices>
+</View>

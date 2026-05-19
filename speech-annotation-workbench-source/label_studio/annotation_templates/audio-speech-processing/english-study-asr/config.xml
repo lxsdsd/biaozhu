@@ -1,0 +1,37 @@
+<View>
+  <AudioPlus name="audio" value="$audio" zoom="true" hotkey="ctrl+enter" />
+
+  <Labels name="speaker" toName="audio">
+    <Label value="Speaker 1" alias="说话人1" background="#4A90D9" />
+    <Label value="Speaker 2" alias="说话人2" background="#F5A623" />
+    <Label value="Speaker 3" alias="说话人3" background="#7ED321" />
+    <Label value="Non-Speech" alias="非语音" background="#9B9B9B" />
+  </Labels>
+
+  <TextArea
+    name="transcription"
+    toName="audio"
+    rows="4"
+    editable="true"
+    maxSubmissions="1"
+    placeholder="音频转写内容（支持自动识别，可手动修正）"
+  />
+
+  <Header value="整体情绪" />
+  <Choices name="emotion" toName="audio" choice="single" showInLine="true">
+    <Choice value="Positive" alias="正面" />
+    <Choice value="Neutral" alias="中性" />
+    <Choice value="Negative" alias="负面" />
+  </Choices>
+
+  <Header value="音频事件（可多选）" />
+  <Choices name="audio_events" toName="audio" choice="multiple" showInLine="true">
+    <Choice value="Speech" alias="语音" />
+    <Choice value="Music" alias="背景音乐" />
+    <Choice value="Applause" alias="掌声" />
+    <Choice value="Laughter" alias="笑声" />
+    <Choice value="Cough" alias="咳嗽" />
+    <Choice value="Noise" alias="噪音" />
+    <Choice value="Silence" alias="静音" />
+  </Choices>
+</View>

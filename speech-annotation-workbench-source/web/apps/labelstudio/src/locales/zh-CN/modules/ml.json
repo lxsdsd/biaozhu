@@ -1,0 +1,18 @@
+{
+  "ml": {
+    "name": "名称",
+    "backend_url": "后端 URL",
+    "enter_name": "输入名称",
+    "select_auth_method": "选择身份验证方法",
+    "no_auth": "无身份验证",
+    "basic_auth": "基本身份验证",
+    "basic_auth_user": "基本身份验证用户名",
+    "basic_auth_pass": "基本身份验证密码",
+    "extra_params": "在模型连接期间传递的任何额外参数",
+    "interactive_preannotations": "交互式预标注",
+    "interactive_preannotations_desc": "如果启用，某些标注工具将在标注过程中交互式地向机器学习后端发送请求。",
+    "validate_and_save": "验证并保存",
+    "failed_to_save": "保存机器学习后端失败。",
+    "failed_to_add": "添加新机器学习后端失败。"
+  }
+}

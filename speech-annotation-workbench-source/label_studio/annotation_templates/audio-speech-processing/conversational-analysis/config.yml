@@ -1,0 +1,62 @@
+title: Conversational Analysis
+type: community
+group: Audio/Speech Processing
+image: /static/templates/thumbnail-conversation-sentiment.png
+details: <h1>分析对话语句并标注事实和情感方面</h1>
+config: |
+  <View>
+      <Audio name="audio" value="$audio"
+             hotkey="space" sync="text"/>
+      <Header value="转写文本"/>
+      <Paragraphs audioUrl="$audio"
+                  sync="audio"
+                  name="text"
+                  value="$text"
+                  layout="dialogue"
+                  textKey="text"
+                  nameKey="author"
+                  granularity="paragraph"
+                  contextscroll="true" />
+       <View style="position: sticky">
+        <Header value="情感标签"/>
+        <ParagraphLabels name="label" toName="text">
+          <Label value="积极" background="#00ff00"/>
+          <Label value="消极" background="#ff0000"/>
+        </ParagraphLabels>
+      </View>
+  </View>
+  <!-- { "data": {
+    "text": [
+      {
+        "end": 1.5,
+        "text": "你不讨厌那样吗？",
+        "start": 0,
+        "author": "米娅·华莱士"
+      },
+      {
+        "text": "讨厌什么？",
+        "start": 1.5,
+        "author": "文森特·维加：",
+        "duration": 3
+      },
+      {
+        "end": 7,
+        "text": "令人不舒服的沉默。为什么我们觉得有必要闲聊废话才能感到自在？",
+        "start": 4.5,
+        "author": "米娅·华莱士："
+      },
+      {
+        "end": 10,
+        "text": "我不知道。这是个好问题。",
+        "start": 8,
+        "author": "文森特·维加："
+      },
+      {
+        "text": "那就是你知道你找到了一个真正特别的人的时候。当你可以关上门一分钟，舒适地分享沉默。",
+        "start": 10,
+        "author": "米娅·华莱士："
+      }
+    ],
+    "audio": "/static/samples/game.wav"
+  }}
+  -->

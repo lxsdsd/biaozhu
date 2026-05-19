@@ -1,0 +1,84 @@
+{% load filters %}
+
+<script nonce="{{request.csp_nonce}}">
+  const dataTips = [
+    {
+      title: '你知道吗？',
+      description: '你可以从所有主流云存储提供商同步数据，在上传时自动收集新的标注项目，并将标注结果返回以持续训练和改进模型。',
+      cta: {
+        text: '了解更多',
+        url: `https://labelstud.io/guide/storage`,
+        params: {
+          experiment: 'login_revamp',
+          treatment: 'sync_cloud_data',
+        }
+      },
+
+    }, {
+      title: '你知道吗？',
+      description: '你可以启用 Webhooks，在一定数量的任务被标注后触发机器学习模型训练或执行主动学习。',
+      cta: {
+        text: '查看用例',
+        url: 'https://labelstud.io/guide/webhooks#What-to-use-Label-Studio-webhooks-for',
+        params: {
+          experiment: 'login_revamp',
+          treatment: 'enable_webhooks',
+        }
+      },
+
+    }, {
+      title: '你知道吗？',
+      description: "语音标注工具企业版提供了更多功能和自动化能力，帮助你更快地标注数据，同时确保最高质量。",
+      cta: {
+        text: '了解更多',
+        url: 'https://humansignal.com/goenterprise/',
+        params: {
+          experiment: 'login_revamp',
+          treatment: 'enterprise_platform',
+        }
+      },
+
+    }, {
+      title: '你知道吗？',
+      description: '语音标注工具提供了数十个预构建模板，支持所有数据类型，从图像分类到情感分析再到有监督的 LLM 微调，你可以用它们来配置标注界面。',
+      cta: {
+        text: '查看所有模板',
+        url: 'https://labelstud.io/templates',
+        params: {
+          experiment: 'login_revamp',
+          treatment: 'templates',
+        }
+      },
+    }
+  ];
+
+  const SERVER_ID = {{ request.server_id|json_dumps_ensure_ascii|safe }};
+
+  function createURL(url, params) {
+    const base = new URL(url);
+
+    Object.entries(params ?? {}).forEach(([key, value]) => {
+      base.searchParams.set(key, value);
+    });
+
+    if (SERVER_ID) base.searchParams.set("server_id", SERVER_ID);
+
+    return base.toString()
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const _title = document.querySelector('.tips .title');
+    const _description = document.querySelector('.tips .description');
+
+    const selectedTip = dataTips[Math.floor(Math.random() * dataTips.length)];
+    const ctaUrl = createURL(selectedTip.cta.url, selectedTip.cta.params)
+
+    _title.innerHTML = selectedTip.title;
+    _description.innerHTML = `${selectedTip.description} <a href="${ctaUrl}" target="_blank">${selectedTip.cta.text}</a>`;
+  });
+</script>
+
+<div class="tips">
+  <div class="title"></div>
+  <div class="description"></div>
+</div>
